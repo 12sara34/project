@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindCare - Digital Psychological Support</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .header h1 {
+            color: #4a5568;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .nav-tab {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-tab:hover, .nav-tab.active {
+            background: #4299e1;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .content-section {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .chat-container {
+            height: 400px;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f7fafc;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            padding: 12px 18px;
+            border-radius: 18px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+        
+        .user-message {
+            background: #4299e1;
+            color: white;
+            margin-left: auto;
+        }
+        
+        .bot-message {
+            background: #edf2f7;
+            color: #2d3748;
+        }
+        
+        .chat-input-container {
+            display: flex;
+            padding: 15px;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .chat-input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 20px;
+            margin-right: 10px;
+            outline: none;
+            font-size: 16px;
+        }
+        
+        .chat-send {
+            background: #4299e1;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+        
+        .chat-send:hover {
+            background: #3182ce;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card h3 {
+            color: #4a5568;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .btn {
+            background: #4299e1;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+        
+        .btn:hover {
+            background: #3182ce;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #718096;
+        }
+        
+        .btn-secondary:hover {
+            background: #4a5568;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: #4299e1;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+        }
+        
+        .assessment-question {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .radio-option input {
+            width: auto;
+            margin-right: 8px;
+        }
+        
+        .forum-post {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #4299e1;
+        }
+        
+        .post-meta {
+            color: #718096;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .resource-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .resource-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .stats-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #4299e1;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .alert-info {
+            background: #bee3f8;
+            border-left: 4px solid #4299e1;
+            color: #2b6cb0;
+        }
+        
+        .alert-success {
+            background: #c6f6d5;
+            border-left: 4px solid #38a169;
+            color: #276749;
+        }
+        
+        /* Admin Dashboard Specific Styles */
+        #adminLogin {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 400px;
+            margin: 50px auto;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        #adminDashboardContent {
+            display: none;
+        }
+        
+        .admin-section {
+            display: none;
+        }
+        
+        .admin-nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .admin-table th {
+            background: #4299e1;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .admin-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .admin-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .admin-nav {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧠 MindCare</h1>
+            <p>Your Digital Psychological Support System</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">Safe • Confidential • Accessible • Culturally Sensitive</p>
+        </div>
+        
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('ai-support')">AI Support Chat</button>
+            <button class="nav-tab" onclick="showSection('booking')">Book Appointment</button>
+            <button class="nav-tab" onclick="showSection('resources')">Resources</button>
+            <button class="nav-tab" onclick="showSection('assessment')">Mental Health Check</button>
+            <button class="nav-tab" onclick="showSection('peer-support')">Peer Support</button>
+            <button class="nav-tab" onclick="showSection('dashboard')">Admin Dashboard</button>
+        </div>
+        
+        <!-- AI Support Chat Section -->
+        <div id="ai-support" class="content-section active">
+            <h2>🤖 AI-Guided Mental Health Support</h2>
+            <div class="alert alert-info">
+                <strong>Note:</strong> This AI assistant provides general support and coping strategies. For emergencies, please contact your campus counselor or emergency services immediately.
+            </div>
+            
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot-message">
+                        👋 Hello! I'm here to provide support and guidance. How are you feeling today? You can talk to me about stress, anxiety, academic pressure, or anything that's on your mind.
+                    </div>
+                </div>
+                <div class="chat-input-container">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="Type your message here..." onkeypress="handleChatEnter(event)">
+                    <button class="chat-send" onclick="sendMessage()">Send</button>
+                </div>
+            </div>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>Quick Coping Strategies</h3>
+                    <button class="btn" onclick="addBotMessage('Try the 4-7-8 breathing technique: Breathe in for 4 counts, hold for 7, exhale for 8. Repeat 3-4 times.')">Breathing Exercise</button>
+                    <button class="btn" onclick="addBotMessage('Practice grounding: Name 5 things you can see, 4 you can touch, 3 you can hear, 2 you can smell, 1 you can taste.')">Grounding Technique</button>
+                </div>
+                <div class="card">
+                    <h3>Emergency Support</h3>
+                    <p>If you're having thoughts of self-harm:</p>
+                    <button class="btn" onclick="showEmergencyContacts()">Emergency Contacts</button>
+                    <button class="btn btn-secondary" onclick="location.href='#booking'">Book Immediate Counseling</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Booking Section -->
+        <div id="booking" class="content-section">
+            <h2>📅 Book Confidential Appointment</h2>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>Campus Counselor</h3>
+                    <form id="appointmentForm">
+                        <div class="form-group">
+                            <label>Anonymous ID (for privacy)</label>
+                            <input type="text" id="anonymousId" placeholder="Enter any ID you'll remember" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Preferred Date</label>
+                            <input type="date" id="appointmentDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Preferred Time</label>
+                            <select id="appointmentTime" required>
+                                <option value="">Select Time</option>
+                                <option value="09:00">9:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="14:00">2:00 PM</option>
+                                <option value="15:00">3:00 PM</option>
+                                <option value="16:00">4:00 PM</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Urgency Level</label>
+                            <select id="urgencyLevel" required>
+                                <option value="">Select urgency</option>
+                                <option value="routine">Routine (within a week)</option>
+                                <option value="moderate">Moderate (within 2-3 days)</option>
+                                <option value="urgent">Urgent (within 24 hours)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Brief Description (Optional)</label>
+                            <textarea id="description" rows="3" placeholder="What would you like to discuss?"></textarea>
+                        </div>
+                        <button type="submit" class="btn">Book Appointment</button>
+                    </form>
+                </div>
+                
+                <div class="card">
+                    <h3>24/7 Helplines</h3>
+                    <div style="line-height: 2;">
+                        <p><strong>National Mental Health Helpline:</strong><br>📞 1800-599-0019</p>
+                        <p><strong>Campus Emergency:</strong><br>📞 +91-XXX-XXX-XXXX</p>
+                        <p><strong>Crisis Text Line:</strong><br>📱 Text "HELLO" to 741741</p>
+                        <p><strong>Available Languages:</strong><br>Hindi, English, Telugu, Tamil, Bengali</p>
+                    </div>
+                    <button class="btn" onclick="alert('Connecting to immediate support...')">Connect Now</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Resources Section -->
+        <div id="resources" class="content-section">
+            <h2>📚 Psychoeducational Resources</h2>
+            
+            <div class="resources-grid">
+                <div class="resource-item" onclick="playResource('meditation')">
+                    <h3>🧘‍♀️ Guided Meditation</h3>
+                    <p>Hindi & English Audio</p>
+                </div>
+                <div class="resource-item" onclick="playResource('breathing')">
+                    <h3>🫁 Breathing Exercises</h3>
+                    <p>5-minute sessions</p>
+                </div>
+                <div class="resource-item" onclick="playResource('sleep')">
+                    <h3>😴 Sleep Stories</h3>
+                    <p>Relaxation audio</p>
+                </div>
+                <div class="resource-item" onclick="playResource('anxiety')">
+                    <h3>😰 Managing Anxiety</h3>
+                    <p>Video tutorials</p>
+                </div>
+                <div class="resource-item" onclick="playResource('stress')">
+                    <h3>⚡ Stress Management</h3>
+                    <p>Interactive guides</p>
+                </div>
+                <div class="resource-item" onclick="playResource('study')">
+                    <h3>📖 Study Techniques</h3>
+                    <p>Academic wellness</p>
+                </div>
+            </div>
+            
+            <div class="card" style="margin-top: 30px;">
+                <h3>📱 Mobile App Downloads</h3>
+                <p>Download our companion app for offline access to resources</p>
+                <button class="btn">📱 Android APK</button>
+                <button class="btn">🍎 iOS TestFlight</button>
+            </div>
+        </div>
+        
+        <!-- Mental Health Assessment -->
+        <div id="assessment" class="content-section">
+            <h2>🔍 Mental Health Self-Assessment</h2>
+            
+            <div class="alert alert-info">
+                <strong>Privacy Notice:</strong> Your responses are completely anonymous and will only be used to provide you with appropriate resources.
+            </div>
+            
+            <form id="assessmentForm">
+                <div class="assessment-question">
+                    <h4>Over the last 2 weeks, how often have you been bothered by feeling down, depressed, or hopeless?</h4>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="q1" value="0"> Not at all
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="q1" value="1"> Several days
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="q1" value="2"> More than half the days
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="q1" value="3"> Nearly every day
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="assessment-question">
+                    <h4>Over the last 2 weeks, how often have you been bothered by feeling nervous, anxious, or on edge?</h4>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="q2" value="0"> Not at all
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="q2" value="1"> Several days
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="q2" value="2"> More than half the days
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="q2" value="3"> Nearly every day
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="assessment-question">
+                    <h4>How would you rate your current stress level regarding academics?</h4>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="q3" value="1"> Very low
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="q3" value="2"> Low
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="q3" value="3"> Moderate
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="q3" value="4"> High
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="q3" value="5"> Very high
+                        </label>
+                    </div>
+                </div>
+                
+                <button type="button" class="btn" onclick="submitAssessment()">Complete Assessment</button>
+            </form>
+        </div>
+        
+        <!-- Peer Support Forum -->
+        <div id="peer-support" class="content-section">
+            <h2>👥 Peer Support Community</h2>
+            
+            <div class="alert alert-info">
+                <strong>Community Guidelines:</strong> This is a moderated space. Please be respectful and supportive. Trained student volunteers monitor discussions.
+            </div>
+            
+            <div class="card">
+                <h3>Share Your Experience (Anonymous)</h3>
+                <form id="forumPostForm">
+                    <div class="form-group">
+                        <label>Topic Category</label>
+                        <select id="postCategory" required>
+                            <option value="">Select category</option>
+                            <option value="academic-stress">Academic Stress</option>
+                            <option value="anxiety">Anxiety</option>
+                            <option value="loneliness">Loneliness</option>
+                            <option value="relationships">Relationships</option>
+                            <option value="career-concerns">Career Concerns</option>
+                            <option value="general-support">General Support</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Your Message</label>
+                        <textarea id="postContent" rows="4" placeholder="Share your thoughts or ask for support..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Post Anonymously</button>
+                </form>
+            </div>
+            
+            <div id="forumPosts">
+                <div class="forum-post">
+                    <div class="post-meta">Anonymous Student • Academic Stress • 2 hours ago</div>
+                    <p>I'm struggling with exam anxiety and feeling overwhelmed with multiple assignments due this week. Any tips on how to manage the workload?</p>
+                    <button class="btn btn-secondary">Reply</button>
+                </div>
+                
+                <div class="forum-post">
+                    <div class="post-meta">Anonymous Student • General Support • 5 hours ago</div>
+                    <p>Just wanted to share that the breathing exercises from the resources section really helped me during my presentation today. Thank you to whoever recommended them!</p>
+                    <button class="btn btn-secondary">Reply</button>
+                </div>
+                
+                <div class="forum-post">
+                    <div class="post-meta">Peer Volunteer • Loneliness • 1 day ago</div>
+                    <p>Remember: It's okay to feel lonely sometimes. You're not alone in this feeling. Consider joining study groups or campus activities to connect with others. We're here to support each other.</p>
+                    <button class="btn btn-secondary">Reply</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Admin Dashboard -->
+        <div id="dashboard" class="content-section">
+            <h2>📊 Admin Analytics Dashboard</h2>
+            
+            <div id="adminLogin">
+                <h3>Admin Login</h3>
+                <form id="adminLoginForm">
+                    <div class="form-group">
+                        <label for="adminUsername">Username</label>
+                        <input type="text" id="adminUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminPassword">Password</label>
+                        <input type="password" id="adminPassword" required>
+                    </div>
+                    <button type="submit" class="btn">Login</button>
+                </form>
+                <p style="margin-top: 15px; font-size: 0.9em; color: #666;">
+                    Demo credentials: admin / mindcare2024
+                </p>
+            </div>
+            
+            <div id="adminDashboardContent">
+                <div class="admin-nav">
+                    <button class="nav-tab active" onclick="showAdminSection('overview')">Overview</button>
+                    <button class="nav-tab" onclick="showAdminSection('users')">User Management</button>
+                    <button class="nav-tab" onclick="showAdminSection('appointments')">Appointments</button>
+                    <button class="nav-tab" onclick="showAdminSection('assessments')">Assessments</button>
+                    <button class="nav-tab" onclick="showAdminSection('alerts')">Alerts</button>
+                    <button class="btn btn-secondary" onclick="adminLogout()">Logout</button>
+                </div>
+                
+                <!-- Overview Section -->
+                <div id="admin-overview" class="admin-section">
+                    <h3>System Overview</h3>
+                    <div class="stats-dashboard">
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalUsers">0</div>
+                            <p>Total Users</p>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalAppointments">0</div>
+                            <p>Appointments</p>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalAssessments">0</div>
+                            <p>Assessments</p>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="highRiskCases">0</div>
+                            <p>High-Risk Cases</p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid">
+                        <div class="card">
+                            <h3>📈 Usage Trends</h3>
+                            <p><strong>Peak Usage Times:</strong> 8-10 PM daily</p>
+                            <p><strong>Most Common Issues:</strong></p>
+                            <ul style="margin-left: 20px; margin-top: 10px;">
+                                <li>Academic Stress (34%)</li>
+                                <li>Anxiety (28%)</li>
+                                <li>Sleep Issues (21%)</li>
+                                <li>Loneliness (17%)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="card">
+                            <h3>🎯 Intervention Recommendations</h3>
+                            <p><strong>Immediate Actions Needed:</strong></p>
+                            <div class="alert alert-success">
+                                • Increase counselor availability during exam periods<br>
+                                • Develop more academic stress management resources<br>
+                                • Promote sleep hygiene workshops
+                            </div>
+                            <button class="btn" onclick="generateReport()">Generate Full Report</button>
+                        </div>
+                        
+                        <div class="card">
+                            <h3>🏥 Resource Utilization</h3>
+                            <p><strong>Most Accessed Resources:</strong></p>
+                            <ol style="margin-left: 20px; margin-top: 10px;">
+                                <li>Breathing Exercises (1,456 views)</li>
+                                <li>Study Techniques (1,231 views)</li>
+                                <li>Anxiety Management (987 views)</li>
+                                <li>Sleep Stories (834 views)</li>
+                            </ol>
+                        </div>
+                        
+                        <div class="card">
+                            <h3>⚠️ Alert System</h3>
+                            <div class="alert alert-info" id="alertContainer">
+                                <strong>Current Alerts:</strong><br>
+                                Loading alerts...
+                            </div>
+                            <button class="btn" onclick="showAdminSection('alerts')">View Detailed Alerts</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- User Management Section -->
+                <div id="admin-users" class="admin-section">
+                    <h3>User Management</h3>
+                    <div class="alert alert-info">
+                        <strong>Privacy Protected:</strong> All user data is anonymized to protect privacy while allowing effective support.
+                    </div>
+                    
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Anonymous ID</th>
+                                <th>Registration Date</th>
+                                <th>Department</th>
+                                <th>Year</th>
+                                <th>Last Active</th>
+                                <th>Risk Level</th>
+                                <th>Sessions</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userTableBody">
+                            <!-- User data will be populated here -->
+                        </tbody>
+                    </table>
+                    
+                    <button class="btn" onclick="exportUserData()">Export User Data</button>
+                </div>
+                
+                <!-- Appointments Section -->
+                <div id="admin-appointments" class="admin-section">
+                    <h3>Appointment Management</h3>
+                    
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Appointment ID</th>
+                                <th>Anonymous ID</th>
+                                <th>Date & Time</th>
+                                <th>Urgency</th>
+                                <th>Status</th>
+                                <th>Counselor</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointmentTableBody">
+                            <!-- Appointment data will be populated here -->
+                        </tbody>
+                    </table>
+                    
+                    <button class="btn" onclick="showAddAppointmentForm()">Add New Appointment</button>
+                </div>
+                
+                <!-- Assessments Section -->
+                <div id="admin-assessments" class="admin-section">
+                    <h3>Assessment Results</h3>
+                    
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Assessment ID</th>
+                                <th>Anonymous ID</th>
+                                <th>Date Taken</th>
+                                <th>PHQ-9 Score</th>
+                                <th>GAD-7 Score</th>
+                                <th>Risk Level</th>
+                                <th>Follow-up</th>
+                            </tr>
+                        </thead>
+                        <tbody id="assessmentTableBody">
+                            <!-- Assessment data will be populated here -->
+                        </tbody>
+                    </table>
+                    
+                    <button class="btn" onclick="exportAssessmentData()">Export Assessment Data</button>
+                </div>
+                
+                <!-- Alerts Section -->
+                <div id="admin-alerts" class="admin-section">
+                    <h3>Alert Management</h3>
+                    
+                    <div id="alertsList">
+                        <!-- Alerts will be populated here -->
+                    </div>
+                    
+                    <button class="btn" onclick="checkForNewAlerts()">Check for New Alerts</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Admin Dashboard Functionality
+        let isAdminLoggedIn = false;
+        let currentAdminSection = 'overview';
+        
+        // Initialize data from localStorage or use sample data
+        let userData = JSON.parse(localStorage.getItem('mindcare_userData')) || [
+            {
+                anonymousId: 'ANX-2024-001',
+                registrationDate: '2024-08-15',
+                department: 'Computer Science',
+                year: '3rd Year',
+                lastActive: '2024-09-03',
+                riskLevel: 'moderate',
+                sessions: 12,
+                totalAssessments: 3,
+                lastAssessmentScore: 8
+            },
+            {
+                anonymousId: 'STU-2024-047',
+                registrationDate: '2024-07-22',
+                department: 'Psychology',
+                year: '2nd Year',
+                lastActive: '2024-09-04',
+                riskLevel: 'high',
+                sessions: 28,
+                totalAssessments: 5,
+                lastAssessmentScore: 14
+            },
+            {
+                anonymousId: 'MED-2024-093',
+                registrationDate: '2024-09-01',
+                department: 'Medicine',
+                year: '4th Year',
+                lastActive: '2024-09-04',
+                riskLevel: 'critical',
+                sessions: 8,
+                totalAssessments: 2,
+                lastAssessmentScore: 19
+            },
+            {
+                anonymousId: 'ENG-2024-156',
+                registrationDate: '2024-06-10',
+                department: 'Engineering',
+                year: '1st Year',
+                lastActive: '2024-09-02',
+                riskLevel: 'low',
+                sessions: 5,
+                totalAssessments: 1,
+                lastAssessmentScore: 3
+            },
+            {
+                anonymousId: 'BUS-2024-203',
+                registrationDate: '2024-08-30',
+                department: 'Business',
+                year: '2nd Year',
+                lastActive: '2024-09-04',
+                riskLevel: 'moderate',
+                sessions: 15,
+                totalAssessments: 4,
+                lastAssessmentScore: 9
+            }
+        ];
+        
+        let appointmentData = JSON.parse(localStorage.getItem('mindcare_appointmentData')) || [
+            {
+                appointmentId: 'APT-001',
+                anonymousId: 'ANX-2024-001',
+                dateTime: '2024-09-05 14:00',
+                urgency: 'moderate',
+                status: 'confirmed',
+                counselor: 'Dr. Smith',
+                notes: 'Academic stress counseling'
+            },
+            {
+                appointmentId: 'APT-002',
+                anonymousId: 'STU-2024-047',
+                dateTime: '2024-09-04 10:00',
+                urgency: 'urgent',
+                status: 'completed',
+                counselor: 'Dr. Johnson',
+                notes: 'Anxiety management session'
+            },
+            {
+                appointmentId: 'APT-003',
+                anonymousId: 'MED-2024-093',
+                dateTime: '2024-09-05 09:00',
+                urgency: 'urgent',
+                status: 'confirmed',
+                counselor: 'Dr. Williams',
+                notes: 'Crisis intervention needed'
+            }
+        ];
+        
+        let assessmentData = JSON.parse(localStorage.getItem('mindcare_assessmentData')) || [
+            {
+                assessmentId: 'ASS-001',
+                anonymousId: 'ANX-2024-001',
+                dateTaken: '2024-09-03',
+                phq9Score: 8,
+                gad7Score: 7,
+                riskLevel: 'moderate',
+                followUp: 'scheduled'
+            },
+            {
+                assessmentId: 'ASS-002',
+                anonymousId: 'STU-2024-047',
+                dateTaken: '2024-09-02',
+                phq9Score: 14,
+                gad7Score: 12,
+                riskLevel: 'high',
+                followUp: 'completed'
+            },
+            {
+                assessmentId: 'ASS-003',
+                anonymousId: 'MED-2024-093',
+                dateTaken: '2024-09-01',
+                phq9Score: 19,
+                gad7Score: 16,
+                riskLevel: 'critical',
+                followUp: 'urgent'
+            }
+        ];
+        
+        // Save data to localStorage
+        function saveDataToStorage() {
+            localStorage.setItem('mindcare_userData', JSON.stringify(userData));
+            localStorage.setItem('mindcare_appointmentData', JSON.stringify(appointmentData));
+            localStorage.setItem('mindcare_assessmentData', JSON.stringify(assessmentData));
+        }
+        
+        // Admin login functionality
+        document.getElementById('adminLoginForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+            
+            // Simple authentication
+            if (username === 'admin' && password === 'mindcare2024') {
+                isAdminLoggedIn = true;
+                document.getElementById('adminLogin').style.display = 'none';
+                document.getElementById('adminDashboardContent').style.display = 'block';
+                loadAdminData();
+                alert('Welcome to the Admin Dashboard!');
+            } else {
+                alert('Invalid credentials. Please try again.\n\nDemo credentials:\nUsername: admin\nPassword: mindcare2024');
+            }
+        });
+        
+        // Admin logout functionality
+        function adminLogout() {
+            isAdminLoggedIn = false;
+            document.getElementById('adminLogin').style.display = 'block';
+            document.getElementById('adminDashboardContent').style.display = 'none';
+            document.getElementById('adminUsername').value = '';
+            document.getElementById('adminPassword').value = '';
+        }
+        
+        // Load admin data
+        function loadAdminData() {
+            populateUserTable();
+            populateAppointmentTable();
+            populateAssessmentTable();
+            loadAlerts();
+            updateAdminStats();
+        }
+        
+        // Admin section navigation
+        function showAdminSection(sectionId) {
+            // Hide all admin sections
+            const adminSections = document.querySelectorAll('.admin-section');
+            adminSections.forEach(section => section.style.display = 'none');
+            
+            // Show selected section
+            document.getElementById(`admin-${sectionId}`).style.display = 'block';
+            currentAdminSection = sectionId;
+            
+            // Update active tab
+            const adminTabs = document.querySelectorAll('#adminDashboardContent .nav-tab');
+            adminTabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+        
+        // Populate user table
+        function populateUserTable() {
+            const tbody = document.getElementById('userTableBody');
+            tbody.innerHTML = '';
+            
+            userData.forEach(user => {
+                const row = document.createElement('tr');
+                row.style.borderBottom = '1px solid #e2e8f0';
+                
+                const riskColor = {
+                    'low': '#48bb78',
+                    'moderate': '#ed8936',
+                    'high': '#e53e3e',
+                    'critical': '#9f1239'
+                };
+                
+                row.innerHTML = `
+                    <td style="padding: 12px;">${user.anonymousId}</td>
+                    <td style="padding: 12px;">${user.registrationDate}</td>
+                    <td style="padding: 12px;">${user.department}</td>
+                    <td style="padding: 12px;">${user.year}</td>
+                    <td style="padding: 12px;">${user.lastActive}</td>
+                    <td style="padding: 12px;">
+                        <span style="background: ${riskColor[user.riskLevel]}; color: white; padding: 4px 8px; border-radius: 12px; font-size: 12px;">
+                            ${user.riskLevel.toUpperCase()}
+                        </span>
+                    </td>
+                    <td style="padding: 12px;">${user.sessions}</td>
+                    <td style="padding: 12px;">
+                        <button class="btn" style="padding: 6px 12px; margin-right: 5px;" onclick="viewUserDetails('${user.anonymousId}')">View</button>
+                        <button class="btn btn-secondary" style="padding: 6px 12px;" onclick="flagForFollowUp('${user.anonymousId}')">Flag</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        
+        // Populate appointment table
+        function populateAppointmentTable() {
+            const tbody = document.getElementById('appointmentTableBody');
+            tbody.innerHTML = '';
+            
+            appointmentData.forEach(appointment => {
+                const row = document.createElement('tr');
+                row.style.borderBottom = '1px solid #e2e8f0';
+                
+                const statusColor = {
+                    'pending': '#ed8936',
+                    'confirmed': '#4299e1',
+                    'completed': '#48bb78',
+                    'cancelled': '#e53e3e',
+                    'no-show': '#718096'
+                };
+                
+                row.innerHTML = `
+                    <td style="padding: 12px;">${appointment.appointmentId}</td>
+                    <td style="padding: 12px;">${appointment.anonymousId}</td>
+                    <td style="padding: 12px;">${appointment.dateTime}</td>
+                    <td style="padding: 12px;">${appointment.urgency}</td>
+                    <td style="padding: 12px;">
+                        <span style="background: ${statusColor[appointment.status]}; color: white; padding: 4px 8px; border-radius: 12px; font-size: 12px;">
+                            ${appointment.status.toUpperCase()}
+                        </span>
+                    </td>
+                    <td style="padding: 12px;">${appointment.counselor}</td>
+                    <td style="padding: 12px;">
+                        <button class="btn" style="padding: 6px 12px; margin-right: 5px;" onclick="editAppointment('${appointment.appointmentId}')">Edit</button>
+                        <button class="btn btn-secondary" style="padding: 6px 12px;" onclick="contactStudent('${appointment.anonymousId}')">Contact</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        
+        // Populate assessment table
+        function populateAssessmentTable() {
+            const tbody = document.getElementById('assessmentTableBody');
+            tbody.innerHTML = '';
+            
+            assessmentData.forEach(assessment => {
+                const row = document.createElement('tr');
+                row.style.borderBottom = '1px solid #e2e8f0';
+                
+                const riskColor = {
+                    'low': '#48bb78',
+                    'moderate': '#ed8936',
+                    'high': '#e53e3e',
+                    'critical': '#9f1239'
+                };
+                
+                const followUpColor = {
+                    'scheduled': '#4299e1',
+                    'completed': '#48bb78',
+                    'urgent': '#e53e3e',
+                    'pending': '#ed8936'
+                };
+                
+                row.innerHTML = `
+                    <td style="padding: 12px;">${assessment.assessmentId}</td>
+                    <td style="padding: 12px;">${assessment.anonymousId}</td>
+                    <td style="padding: 12px;">${assessment.dateTaken}</td>
+                    <td style="padding: 12px;">${assessment.phq9Score}</td>
+                    <td style="padding: 12px;">${assessment.gad7Score}</td>
+                    <td style="padding: 12px;">
+                        <span style="background: ${riskColor[assessment.riskLevel]}; color: white; padding: 4px 8px; border-radius: 12px; font-size: 12px;">
+                            ${assessment.riskLevel.toUpperCase()}
+                        </span>
+                    </td>
+                    <td style="padding: 12px;">
+                        <span style="background: ${followUpColor[assessment.followUp]}; color: white; padding: 4px 8px; border-radius: 12px; font-size: 12px;">
+                            ${assessment.followUp.toUpperCase()}
+                        </span>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        
+        // Load alerts
+        function loadAlerts() {
+            const alertContainer = document.getElementById('alertContainer');
+            const alertsList = document.getElementById('alertsList');
+            
+            // Count high risk and critical cases
+            const highRiskCount = userData.filter(user => user.riskLevel === 'high').length;
+            const criticalCount = userData.filter(user => user.riskLevel === 'critical').length;
+            
+            // Count urgent appointments
+            const urgentAppointments = appointmentData.filter(apt => apt.urgency === 'urgent').length;
+            
+            alertContainer.innerHTML = `
+                <strong>Current Alerts:</strong><br>
+                • ${criticalCount} critical risk student(s)<br>
+                • ${highRiskCount} high risk student(s)<br>
+                • ${urgentAppointments} urgent appointment(s)<br>
+                • ${appointmentData.filter(apt => apt.status === 'pending').length} pending appointment(s)
+            `;
+            
+            // Detailed alerts for alerts section
+            alertsList.innerHTML = '';
+            
+            // Add critical risk alerts
+            userData.filter(user => user.riskLevel === 'critical').forEach(user => {
+                const alertDiv = document.createElement('div');
+                alertDiv.className = 'alert alert-info';
+                alertDiv.innerHTML = `
+                    <strong>CRITICAL RISK: ${user.anonymousId}</strong><br>
+                    Last active: ${user.lastActive}<br>
+                    Department: ${user.department}, ${user.year}<br>
+                    <button class="btn" style="margin-top: 10px;" onclick="viewUserDetails('${user.anonymousId}')">View Details</button>
+                `;
+                alertsList.appendChild(alertDiv);
+            });
+            
+            // Add high risk alerts
+            userData.filter(user => user.riskLevel === 'high').forEach(user => {
+                const alertDiv = document.createElement('div');
+                alertDiv.className = 'alert alert-info';
+                alertDiv.innerHTML = `
+                    <strong>HIGH RISK: ${user.anonymousId}</strong><br>
+                    Last active: ${user.lastActive}<br>
+                    Department: ${user.department}, ${user.year}<br>
+                    <button class="btn" style="margin-top: 10px;" onclick="viewUserDetails('${user.anonymousId}')">View Details</button>
+                `;
+                alertsList.appendChild(alertDiv);
+            });
+            
+            // Add urgent appointment alerts
+            appointmentData.filter(apt => apt.urgency === 'urgent').forEach(apt => {
+                const alertDiv = document.createElement('div');
+                alertDiv.className = 'alert alert-info';
+                alertDiv.innerHTML = `
+                    <strong>URGENT APPOINTMENT: ${apt.appointmentId}</strong><br>
+                    Student: ${apt.anonymousId}<br>
+                    Scheduled: ${apt.dateTime}<br>
+                    Counselor: ${apt.counselor}<br>
+                    <button class="btn" style="margin-top: 10px;" onclick="editAppointment('${apt.appointmentId}')">View Details</button>
+                `;
+                alertsList.appendChild(alertDiv);
+            });
+        }
+        
+        // Update admin stats
+        function updateAdminStats() {
+            document.getElementById('totalUsers').textContent = userData.length;
+            document.getElementById('totalAppointments').textContent = appointmentData.length;
+            document.getElementById('totalAssessments').textContent = assessmentData.length;
+            document.getElementById('highRiskCases').textContent = userData.filter(user => 
+                user.riskLevel === 'high' || user.riskLevel === 'critical').length;
+        }
+        
+        // View user details
+        function viewUserDetails(anonymousId) {
+            const user = userData.find(u => u.anonymousId === anonymousId);
+            if (user) {
+                alert(`User Details:\n\nID: ${user.anonymousId}\nRegistered: ${user.registrationDate}\nDepartment: ${user.department}\nYear: ${user.year}\nLast Active: ${user.lastActive}\nRisk Level: ${user.riskLevel}\nSessions: ${user.sessions}\nAssessments: ${user.totalAssessments}\nLast Score: ${user.lastAssessmentScore}`);
+            }
+        }
+        
+        // Flag user for follow-up
+        function flagForFollowUp(anonymousId) {
+            const user = userData.find(u => u.anonymousId === anonymousId);
+            if (user) {
+                user.riskLevel = user.riskLevel === 'critical' ? 'critical' : 
+                                user.riskLevel === 'high' ? 'high' : 'moderate';
+                saveDataToStorage();
+                populateUserTable();
+                loadAlerts();
+                alert(`User ${anonymousId} has been flagged for follow-up. Risk level set to ${user.riskLevel}.`);
+            }
+        }
+        
+        // Edit appointment
+        function editAppointment(appointmentId) {
+            const appointment = appointmentData.find(a => a.appointmentId === appointmentId);
+            if (appointment) {
+                const newStatus = prompt(`Edit appointment ${appointmentId}\n\nCurrent status: ${appointment.status}\n\nEnter new status (pending, confirmed, completed, cancelled):`, appointment.status);
+                
+                if (newStatus && ['pending', 'confirmed', 'completed', 'cancelled'].includes(newStatus)) {
+                    appointment.status = newStatus;
+                    saveDataToStorage();
+                    populateAppointmentTable();
+                    alert(`Appointment ${appointmentId} status updated to ${newStatus}.`);
+                }
+            }
+        }
+        
+        // Contact student
+        function contactStudent(anonymousId) {
+            alert(`Contacting student ${anonymousId}...\n\nIn a real implementation, this would connect you to the student's preferred contact method while maintaining their anonymity.`);
+        }
+        
+        // Export user data
+        function exportUserData() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(userData, null, 2));
+            const downloadAnchorNode = document.createElement('a');
+            downloadAnchorNode.setAttribute("href", dataStr);
+            downloadAnchorNode.setAttribute("download", "mindcare_users_" + new Date().toISOString().slice(0, 10) + ".json");
+            document.body.appendChild(downloadAnchorNode);
+            downloadAnchorNode.click();
+            downloadAnchorNode.remove();
+        }
+        
+        // Export assessment data
+        function exportAssessmentData() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(assessmentData, null, 2));
+            const downloadAnchorNode = document.createElement('a');
+            downloadAnchorNode.setAttribute("href", dataStr);
+            downloadAnchorNode.setAttribute("download", "mindcare_assessments_" + new Date().toISOString().slice(0, 10) + ".json");
+            document.body.appendChild(downloadAnchorNode);
+            downloadAnchorNode.click();
+            downloadAnchorNode.remove();
+        }
+        
+        // Generate report
+        function generateReport() {
+            const report = {
+                generated: new Date().toISOString(),
+                users: userData.length,
+                appointments: appointmentData.length,
+                assessments: assessmentData.length,
+                highRiskUsers: userData.filter(u => u.riskLevel === 'high').length,
+                criticalRiskUsers: userData.filter(u => u.riskLevel === 'critical').length,
+                urgentAppointments: appointmentData.filter(a => a.urgency === 'urgent').length,
+                mostCommonDepartment: getMostCommonDepartment(),
+                averageSessions: calculateAverageSessions(),
+                riskLevelDistribution: calculateRiskDistribution()
+            };
+            
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(report, null, 2));
+            const downloadAnchorNode = document.createElement('a');
+            downloadAnchorNode.setAttribute("href", dataStr);
+            downloadAnchorNode.setAttribute("download", "mindcare_report_" + new Date().toISOString().slice(0, 10) + ".json");
+            document.body.appendChild(downloadAnchorNode);
+            downloadAnchorNode.click();
+            downloadAnchorNode.remove();
+        }
+        
+        // Helper function to get most common department
+        function getMostCommonDepartment() {
+            const departments = userData.map(u => u.department);
+            return departments.sort((a, b) =>
+                departments.filter(d => d === a).length -
+                departments.filter(d => d === b).length
+            ).pop();
+        }
+        
+        // Helper function to calculate average sessions
+        function calculateAverageSessions() {
+            const totalSessions = userData.reduce((sum, user) => sum + user.sessions, 0);
+            return (totalSessions / userData.length).toFixed(1);
+        }
+        
+        // Helper function to calculate risk distribution
+        function calculateRiskDistribution() {
+            const distribution = {
+                low: 0,
+                moderate: 0,
+                high: 0,
+                critical: 0
+            };
+            
+            userData.forEach(user => {
+                distribution[user.riskLevel]++;
+            });
+            
+            return distribution;
+        }
+        
+        // Check for new alerts
+        function checkForNewAlerts() {
+            // Simulate checking for new alerts
+            const newAlerts = Math.random() > 0.7;
+            if (newAlerts) {
+                alert('New alerts found! Updating alert list...');
+                loadAlerts();
+            } else {
+                alert('No new alerts at this time.');
+            }
+        }
+        
+        // Show add appointment form
+        function showAddAppointmentForm() {
+            const anonymousId = prompt('Enter student anonymous ID:');
+            if (!anonymousId) return;
+            
+            const dateTime = prompt('Enter appointment date and time (YYYY-MM-DD HH:MM):');
+            if (!dateTime) return;
+            
+            const counselor = prompt('Enter counselor name:');
+            if (!counselor) return;
+            
+            const newAppointment = {
+                appointmentId: 'APT-' + Math.random().toString(36).substr(2, 6).toUpperCase(),
+                anonymousId: anonymousId,
+                dateTime: dateTime,
+                urgency: 'moderate',
+                status: 'pending',
+                counselor: counselor,
+                notes: 'New appointment created by admin'
+            };
+            
+            appointmentData.push(newAppointment);
+            saveDataToStorage();
+            populateAppointmentTable();
+            alert(`Appointment ${newAppointment.appointmentId} created successfully!`);
+        }
+        
+        // Navigation functionality
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Activate corresponding tab
+            event.target.classList.add('active');
+        }
+        
+        // Chat functionality
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (message) {
+                addUserMessage(message);
+                input.value = '';
+                
+                // Simulate AI response
+                setTimeout(() => {
+                    generateAIResponse(message);
+                }, 1000);
+            }
+        }
+        
+        function handleChatEnter(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+        
+        function addUserMessage(message) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message user-message';
+            messageDiv.textContent = message;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        function addBotMessage(message) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message bot-message';
+            messageDiv.textContent = message;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        function generateAIResponse(userMessage) {
+            const responses = {
+                'stressed': "I understand you're feeling stressed. Stress is a normal response to challenging situations. Have you tried breaking your tasks into smaller, manageable pieces? This can make things feel less overwhelming.",
+                'anxious': "Anxiety can be very challenging. One technique that often helps is the 5-4-3-2-1 grounding exercise. Can you try naming 5 things you can see around you right now?",
+                'sad': "I'm sorry you're feeling sad. It's important to acknowledge these feelings. Sometimes talking about what's causing the sadness can help. Would you like to share what's been bothering you?",
+                'overwhelmed': "Feeling overwhelmed is tough. Let's try to organize your thoughts. What are the main things that are making you feel this way? We can work through them one by one.",
+                'exam': "Exam anxiety is very common among students. Some helpful strategies include: creating a study schedule, taking regular breaks, practicing relaxation techniques, and getting adequate sleep. Which of these areas would you like to focus on?",
+                'sleep': "Sleep issues can significantly impact mental health. Good sleep hygiene includes: maintaining a regular sleep schedule, avoiding screens before bed, and creating a relaxing bedtime routine. Are you having trouble falling asleep or staying asleep?",
+                'lonely': "Feeling lonely is a common experience, especially in college. Consider joining clubs, study groups, or campus activities where you can meet like-minded people. Remember, quality connections matter more than quantity."
+            };
+            
+            let response = "Thank you for sharing that with me. Your mental health matters, and it's important to take care of yourself. ";
+            
+            const lowerMessage = userMessage.toLowerCase();
+            for (let keyword in responses) {
+                if (lowerMessage.includes(keyword)) {
+                    response = responses[keyword];
+                    break;
+                }
+            }
+            
+            // Add general supportive response if no specific keyword matched
+            if (response === "Thank you for sharing that with me. Your mental health matters, and it's important to take care of yourself. ") {
+                response += "Can you tell me more about how you've been feeling lately? I'm here to listen and provide support.";
+            }
+            
+            // Check for crisis indicators
+            const crisisKeywords = ['suicide', 'kill myself', 'end it all', 'worthless', 'hopeless'];
+            const needsUrgentHelp = crisisKeywords.some(keyword => lowerMessage.includes(keyword));
+            
+            if (needsUrgentHelp) {
+                response = "⚠️ I'm concerned about what you've shared. These feelings are serious, and you deserve immediate support. Please reach out to a counselor right away or contact our emergency helpline at 1800-599-0019. You're not alone, and help is available.";
+            }
+            
+            addBotMessage(response);
+            
+            // Suggest professional help for certain indicators
+            if (needsUrgentHelp || lowerMessage.includes('really bad') || lowerMessage.includes('can\'t cope')) {
+                setTimeout(() => {
+                    addBotMessage("I'd like to suggest speaking with one of our professional counselors. Would you like me to help you book an appointment? It's completely confidential.");
+                }, 2000);
+            }
+        }
+        
+        function showEmergencyContacts() {
+            addBotMessage("🚨 Emergency Contacts:\n\n• National Suicide Prevention: 1800-599-0019\n• Campus Counselor Emergency: +91-XXX-XXX-XXXX\n• Local Emergency Services: 102\n• Crisis Text Line: Text 'HELLO' to 741741\n\nIf you're in immediate danger, please call emergency services or go to the nearest hospital emergency room.");
+        }
+        
+        // Appointment booking
+        document.getElementById('appointmentForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const anonymousId = document.getElementById('anonymousId').value;
+            const date = document.getElementById('appointmentDate').value;
+            const time = document.getElementById('appointmentTime').value;
+            const urgency = document.getElementById('urgencyLevel').value;
+            const description = document.getElementById('description').value;
+            
+            // Create new appointment
+            const newAppointment = {
+                appointmentId: 'APT-' + Math.random().toString(36).substr(2, 6).toUpperCase(),
+                anonymousId: anonymousId,
+                dateTime: `${date} ${time}`,
+                urgency: urgency,
+                status: 'pending',
+                counselor: 'Not assigned yet',
+                notes: description || 'No description provided'
+            };
+            
+            // Add to appointment data
+            appointmentData.push(newAppointment);
+            saveDataToStorage();
+            
+            // Check if user exists, if not create a new user
+            const userExists = userData.some(user => user.anonymousId === anonymousId);
+            if (!userExists) {
+                const newUser = {
+                    anonymousId: anonymousId,
+                    registrationDate: new Date().toISOString().split('T')[0],
+                    department: 'Unknown',
+                    year: 'Unknown',
+                    lastActive: new Date().toISOString().split('T')[0],
+                    riskLevel: 'moderate',
+                    sessions: 1,
+                    totalAssessments: 0,
+                    lastAssessmentScore: 0
+                };
+                userData.push(newUser);
+                saveDataToStorage();
+            }
+            
+            // Show confirmation
+            alert(`Appointment Request Submitted!\n\nConfirmation ID: ${newAppointment.appointmentId}\n\nYou will receive a confirmation within 24 hours. For urgent requests, you may be contacted sooner.\n\nRemember your Anonymous ID: ${anonymousId}`);
+            
+            // Reset form
+            this.reset();
+        });
+        
+        // Assessment functionality
+        function submitAssessment() {
+            const form = document.getElementById('assessmentForm');
+            const formData = new FormData(form);
+            
+            let score = 0;
+            let answered = 0;
+            
+            for (let [key, value] of formData.entries()) {
+                score += parseInt(value);
+                answered++;
+            }
+            
+            if (answered < 3) {
+                alert('Please answer all questions to complete the assessment.');
+                return;
+            }
+            
+            let result = '';
+            let recommendation = '';
+            let riskLevel = '';
+            
+            if (score <= 3) {
+                result = 'Low Risk - You seem to be managing well overall.';
+                recommendation = 'Continue with healthy habits and use our resources for maintaining good mental health.';
+                riskLevel = 'low';
+            } else if (score <= 6) {
+                result = 'Moderate Risk - You may be experiencing some challenges.';
+                recommendation = 'Consider speaking with a counselor and exploring our coping resources. Regular check-ins could be beneficial.';
+                riskLevel = 'moderate';
+            } else {
+                result = 'Higher Risk - You may benefit from professional support.';
+                recommendation = 'I strongly recommend booking an appointment with our campus counselor. Your mental health is important, and professional support can make a significant difference.';
+                riskLevel = 'high';
+            }
+            
+            const resultDiv = document.createElement('div');
+            resultDiv.className = 'alert alert-info';
+            resultDiv.innerHTML = `
+                <h4>Assessment Results:</h4>
+                <p><strong>${result}</strong></p>
+                <p>${recommendation}</p>
+                <button class="btn" onclick="location.href='#booking'">Book Counselor Appointment</button>
+                <button class="btn btn-secondary" onclick="location.href='#resources'">Explore Resources</button>
+            `;
+            
+            form.parentNode.appendChild(resultDiv);
+            form.style.display = 'none';
+        }
+        
+        // Forum functionality
+        document.getElementById('forumPostForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const category = document.getElementById('postCategory').value;
+            const content = document.getElementById('postContent').value;
+            
+            if (!category || !content) {
+                alert('Please fill in all fields.');
+                return;
+            }
+            
+            // Create new forum post
+            const postDiv = document.createElement('div');
+            postDiv.className = 'forum-post';
+            postDiv.innerHTML = `
+                <div class="post-meta">Anonymous Student • ${category.replace('-', ' ').replace(/\b\w/g, l => l.toUpperCase())} • Just now</div>
+                <p>${content}</p>
+                <button class="btn btn-secondary">Reply</button>
+            `;
+            
+            const forumPosts = document.getElementById('forumPosts');
+            forumPosts.insertBefore(postDiv, forumPosts.firstChild);
+            
+            // Reset form
+            this.reset();
+            
+            alert('Your post has been submitted anonymously. A peer volunteer will review it shortly.');
+        });
+        
+        // Resource functionality
+        function playResource(type) {
+            const resources = {
+                'meditation': 'Starting guided meditation session... 🧘‍♀️\n\n"Take a deep breath in... and slowly release. Find a comfortable position and close your eyes..."',
+                'breathing': 'Starting breathing exercise... 🫁\n\n"Breathe in slowly for 4 counts... 1, 2, 3, 4... Hold for 4 counts... Now exhale slowly for 6 counts..."',
+                'sleep': 'Playing sleep story... 😴\n\n"Imagine yourself in a peaceful meadow, the soft grass beneath you, a gentle breeze..."',
+                'anxiety': 'Loading anxiety management video... 😰\n\n"Anxiety is your body\'s natural response to stress. Let\'s learn some practical techniques to manage it..."',
+                'stress': 'Opening stress management guide... ⚡\n\n"Stress affects everyone, but there are proven ways to reduce its impact on your daily life..."',
+                'study': 'Loading study techniques... 📖\n\n"Effective studying isn\'t about spending more time with books, it\'s about studying smarter..."'
+            };
+            
+            alert(resources[type] || 'Resource loading...');
+            
+            // In a real implementation, this would open the actual media player or content viewer
+            console.log(`Playing ${type} resource`);
+        }
+        
+        // Set minimum date for appointment booking to today
+        const today = new Date().toISOString().split('T')[0];
+        if (document.getElementById('appointmentDate')) {
+            document.getElementById('appointmentDate').setAttribute('min', today);
+        }
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('MindCare Digital Psychological Intervention System loaded');
+            
+            // Add some welcome message after a short delay
+            setTimeout(() => {
+                addBotMessage("Welcome to MindCare! I'm here to provide support 24/7. Feel free to share what's on your mind, or ask me about coping strategies, stress management, or any mental health concerns you might have.");
+            }, 1000);
+            
+            // Save initial data to storage if not already present
+            if (!localStorage.getItem('mindcare_userData')) {
+                saveDataToStorage();
+            }
+        });
+    </script>
+</body>
+</html>
